@@ -1,0 +1,12 @@
+services:
+  aws-backend:
+    build: ./aws-backend
+    ports:
+      - "5000:5000"
+
+  gcp-frontend:
+    build: ./gcp-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - aws-backend

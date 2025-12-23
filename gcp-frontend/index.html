@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>GCP Frontend</title>
+</head>
+<body>
+  <h1>GCP Frontend</h1>
+
+  <button onclick="callBackend()">Call AWS Backend</button>
+
+  <pre id="output"></pre>
+
+  <script>
+    function callBackend() {
+      fetch("http://localhost:5000/api/data")
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById("output").innerText =
+            JSON.stringify(data, null, 2);
+        })
+        .catch(() => {
+          document.getElementById("output").innerText =
+            "Backend not reachable";
+        });
+    }
+  </script>
+</body>
+</html>
